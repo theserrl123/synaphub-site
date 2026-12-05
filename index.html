@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SynapHub | PDKS, Geçiş Kontrol, Yemekhane ve Servis Takip Sistemi</title>
+<meta name="description" content="SynapHub; PDKS, puantaj, geçiş kontrol, yemekhane ve servis takibini tek panelde toplayan, kendi sunucunuza kurulan personel sistemi. Web ve mobil.">
+<link rel="canonical" href="https://synaphub.com.tr/">
+<meta name="theme-color" content="#0b1f4d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="SynapHub | Personelin tüm günü tek panelde">
+<meta property="og:description" content="PDKS, geçiş kontrol, yemekhane ve servis takibi. Kendi sunucunuzda, web ve mobil.">
+<meta property="og:url" content="https://synaphub.com.tr/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SynapHub","applicationCategory":"BusinessApplication","operatingSystem":"Windows Server, Linux, Android, iOS","inLanguage":"tr","description":"PDKS, puantaj, geçiş kontrol, yemekhane ve servis takibini tek panelde toplayan, kendi sunucunuza kurulan personel sistemi."}</script>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, kurumsal ama sıcak: bir ürün tanıtım sitesi
+   IDEA personelin bir günü: servis, turnike, yemekhane, çıkış; hepsi tek panelde birleşir
+   PICTURE lacivert bantta personelin gün rotası, duraklar ve üzerinde ilerleyen kart; altında panel önizlemesi
+   COLOUR beyaz zemin, derin lacivert #0b1f4d, mavi #2f6bff, yeşil #19b46f (içeride durumu)
+   TYPE Plus Jakarta Sans 800 + Inter
+   LAYOUT laptop: başlık üstte solda, sağda iki buton; rota bandı tam genişlik. telefon: başlık, dikey rota, butonlar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#050d22);--ink:light-dark(#0b1f4d,#eef3ff);--soft:light-dark(#4a5b80,#a9b8d9);--navy:#0b1f4d;--navy2:#132e6b;--blue:light-dark(#2f6bff,#6f9bff);--green:#19b46f;--line:light-dark(#e3e9f5,#1d3264);--tint:light-dark(#f3f6fd,#0d1d42);--card:light-dark(#ffffff,#0e2149)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+section,footer{scroll-margin-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;max-width:20ch}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent;white-space:nowrap;cursor:pointer;font:600 16px Inter,sans-serif}
+.btn.p{background:var(--blue);color:#fff}
+.btn.p:hover{background:#1f57e6}
+.btn.g{border-color:rgba(255,255,255,.35);color:#fff}
+.btn.g:hover{background:rgba(255,255,255,.08)}
+/* üst menü */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:11}
+.nav .in{display:flex;align-items:center;gap:28px;height:68px;padding-left:max(5vw,16px);padding-right:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px "Plus Jakarta Sans",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo i{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2f6bff,#6f9bff);display:grid;place-items:center}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;color:#c9d6f5;font-size:15px}
+.nav ul a:hover{color:#fff}
+.nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#24479a 0,transparent 60%),var(--navy);color:#fff;margin-top:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:800;max-width:15ch}
+.hero .lead{color:#b9c8ea;margin-top:20px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:#c9d6f5;font-size:15px;justify-content:flex-end}
+.facts span{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.facts span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+/* rota */
+.route{position:relative;margin-top:clamp(36px,5vw,64px);padding:34px clamp(16px,3vw,40px) 30px;border-radius:24px;background:linear-gradient(180deg,#132e6b,#0f2558);border:1px solid #23428a}
+.route .rh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2f6bff,#6f9bff);display:grid;place-items:center;font-weight:700}
+.who b{display:block}
+.who small{color:#a9b8d9;font-size:14px}
+.state{background:rgba(25,180,111,.16);color:#5fe0a6;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.stops{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.track{position:absolute;left:10%;right:10%;top:38px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#3d5fae 0 10px,transparent 10px 18px)}
+.track b{position:absolute;inset:0;width:62%;border-radius:4px;background:linear-gradient(90deg,#2f6bff,#6fd3a8)}
+.token{position:absolute;top:-9px;left:62%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(111,211,168,.25);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(111,211,168,.08)}}
+@media(prefers-reduced-motion:reduce){.token{animation:none}}
+.stop{position:relative;text-align:center}
+.ic{width:80px;height:80px;margin:0 auto 14px;border-radius:22px;background:#1b3a80;border:1px solid #2d4f9c;display:grid;place-items:center}
+.stop.done .ic{background:#fff;border-color:#fff}
+.stop.next .ic{opacity:.6}
+.stop time{display:block;font:700 22px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.stop.next time{color:#8ea3d1}
+.stop b{display:block;font-weight:600;margin-top:2px}
+.stop small{display:block;color:#a9b8d9;font-size:14px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid #23428a}
+.sum div{font-size:14px;color:#a9b8d9}
+.sum strong{display:block;color:#fff;font:700 20px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+/* modüller */
+.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.mod .mi{width:48px;height:48px;border-radius:14px;background:var(--tint);display:grid;place-items:center;margin-bottom:18px;color:var(--blue)}
+.mod p{color:var(--soft);margin:8px 0 14px}
+.mod ul{margin:0;padding:0;list-style:none;font-size:15px;display:grid;gap:7px}
+.mod li{display:flex;gap:10px}
+.mod li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--blue)}
+/* mimari */
+.arch{background:var(--tint)}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1.1fr) 56px minmax(0,1fr);align-items:center}
+.col{display:grid;gap:10px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center}
+.chip i{width:10px;height:10px;border-radius:3px;background:var(--blue);flex:none}
+.srv{background:var(--navy);color:#fff;border-radius:20px;padding:24px 20px;text-align:center}
+.srv small{display:block;color:#a9b8d9;font-size:14px;margin-top:4px}
+.srv .db{margin:18px auto 0;width:74px}
+.srv .tag{display:inline-block;margin-top:16px;background:rgba(25,180,111,.18);color:#5fe0a6;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.arrow{height:2px;background:var(--blue);position:relative;margin:0 6px}
+.arrow::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:8px solid var(--blue);border-right:0}
+.pts{display:grid;gap:22px;margin-top:28px}
+.pts>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px}
+.pts span{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--blue)}
+.pts p{color:var(--soft);font-size:15px;margin-top:2px}
+/* mobil */
+.mob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.phone{justify-self:center;width:300px;border-radius:44px;background:#0a1530;padding:12px;box-shadow:0 24px 60px rgba(11,31,77,.28)}
+.scr{border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#0f2558,#0a1a40);color:#fff;padding:18px 18px 22px}
+.sb{display:flex;justify-content:space-between;font-size:13px;font-weight:600;padding:0 6px 14px}
+.pc{background:linear-gradient(135deg,#1d3f8f,#14306e);border-radius:18px;padding:14px}
+.pc small{color:#a9b8d9;font-size:13px}
+.pc b{display:block;font-size:17px;margin-top:8px}
+.qr{margin:16px auto 10px;width:170px;height:170px;background:#fff;border-radius:18px;padding:14px}
+.scr p{text-align:center;font-weight:700;font-size:15px}
+.scr .s2{font-weight:400;color:#a9b8d9;font-size:13px;margin-top:4px}
+.last{margin-top:14px;background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;font-size:13px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:30px}
+.feat b{display:block;font-size:16px}
+.feat span{color:var(--soft);font-size:15px}
+/* demo formu */
+.cta2{background:var(--navy);color:#fff}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.cta2 .lead{color:#b9c8ea;margin-top:16px}
+.steps{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;color:#c9d6f5}
+.steps li b{color:#fff;display:block}
+.steps i{width:34px;height:34px;border-radius:50%;border:1px solid #3d5fae;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff}
+form{background:#fff;color:#0b1f4d;border-radius:20px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form h3{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label.w{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1px solid #cdd7ea;border-radius:10px;color:#0b1f4d;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #2f6bff;outline-offset:1px;border-color:#2f6bff}
+form .btn{grid-column:1/-1;justify-content:center}
+.ok{grid-column:1/-1;background:#e8f8f0;color:#0d7a4a;border-radius:10px;padding:12px 14px;font-size:15px}
+.note{grid-column:1/-1;font-size:13px;color:#5b6b8f}
+/* karşılaştırma */
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.cmp th,.cmp td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font-weight:600;color:var(--soft);font-size:14px}
+.cmp thead th.us{color:var(--blue)}
+.cmp td.us{background:color-mix(in srgb,var(--blue) 7%,transparent);font-weight:600}
+.y{color:var(--green);font-weight:700}.n{color:#c0392b;font-weight:700}.m{color:var(--soft)}
+.road{margin-top:18px;color:var(--soft);font-size:15px}
+.road b{color:var(--ink)}
+/* donanım ve entegrasyon */
+.hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:44px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.box p{color:var(--soft);font-size:15px;margin:6px 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);background:var(--tint);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+/* sektörler */
+.sek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sk{border-top:3px solid var(--blue);padding-top:18px}
+.sk p{color:var(--soft);font-size:15px;margin-top:8px}
+.sk small{display:block;margin-top:12px;font-size:14px;font-weight:600;color:var(--blue)}
+/* sss */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin-top:10px}
+/* alt bilgi */
+footer{background:#06112b;color:#a9b8d9;font-size:15px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.fb{border-top:1px solid #1a2a52;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+@media(max-width:820px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:1000px){.nav ul{gap:18px}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.ar,.mob,.cg{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.sek{grid-template-columns:repeat(2,minmax(0,1fr))}.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero .top{grid-template-columns:minmax(0,1fr)}.hero .cta,.facts{justify-content:flex-start}
+.stops{grid-template-columns:minmax(0,1fr);gap:18px}.track{left:39px;right:auto;top:40px;bottom:40px;width:4px;height:auto;background:repeating-linear-gradient(180deg,#3d5fae 0 10px,transparent 10px 18px)}.track b{width:100%;height:62%}.token{top:62%;left:-6px;width:16px;height:16px;margin:-8px 0 0}
+.stop{display:grid;grid-template-columns:80px 70px minmax(0,1fr);gap:4px 16px;text-align:left;align-items:center}.stop .ic{margin:0;grid-row:span 2}.stop time{grid-row:span 2}.stop b{margin:0;align-self:end}.stop small{align-self:start;grid-column:3}
+.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.mods,.feat,form{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.arrow{width:2px;height:28px;margin:6px auto}.arrow::after{right:-5px;top:auto;bottom:-1px;border:6px solid transparent;border-top:8px solid var(--blue);border-bottom:0}.fg{grid-template-columns:minmax(0,1fr)}.phone{width:270px}.hw,.sek{grid-template-columns:minmax(0,1fr)}.cmp table{min-width:0}.cmp thead{display:none}.cmp tr{display:grid;padding:12px 16px;border-bottom:1px solid var(--line)}.cmp th,.cmp td{border:0;padding:4px 0}.cmp td{display:flex;justify-content:space-between;gap:12px;text-align:right}.cmp td.us{background:none}.cmp td::before{content:attr(data-l);color:var(--soft);font-weight:400;text-align:left}}
+</style>
+</head>
+<body>
+
+
+<nav class="nav"><div class="in">
+  <a class="logo" href="#"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg></i>SynapHub</a>
+  <ul><li><a href="#moduller">Modüller</a></li><li><a href="#kurulum">Kurulum</a></li><li><a href="#sektorler">Sektörler</a></li><li><a href="#mobil">Mobil</a></li><li><a href="#sss">SSS</a></li></ul>
+  <a class="btn p" href="#demo">Demo isteyin</a>
+</div></nav>
+
+<header class="hero band"><div class="in">
+  <div class="top">
+    <div>
+      <h1>Turnikeden yemekhaneye, personelin tüm günü tek panelde.</h1>
+      <p class="lead">SynapHub; geçiş kontrol, PDKS, yemekhane ve servis takibini tek bir sistemde toplar. Kendi sunucunuza kurulur, verileriniz şirketinizden çıkmaz.</p>
+    </div>
+    <div>
+      <div class="cta"><a class="btn p" href="#demo">Demo isteyin</a><a class="btn g" href="#moduller">Modülleri inceleyin</a></div>
+      <div class="facts"><span>Kendi sunucunuzda</span><span>Türkçe arayüz</span><span>Web + mobil</span></div>
+    </div>
+  </div>
+
+  <div class="route" aria-label="Örnek: bir personelin günü">
+    <div class="rh">
+      <div class="who"><div class="av">MŞ</div><div><b>Murat Şen · Sicil 100245</b><small>İnsan Kaynakları · Gündüz vardiyası 08:00–17:00</small></div></div>
+      <span class="state">İçeride · 07:51'den beri</span>
+    </div>
+    <div class="stops">
+      <div class="track"><b></b><span class="token"></span></div>
+      <div class="stop done"><div class="ic"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="24" rx="5" fill="#2f6bff"/><rect x="10" y="10" width="20" height="9" rx="2" fill="#dbe6ff"/><circle cx="13" cy="25" r="2" fill="#fff"/><circle cx="27" cy="25" r="2" fill="#fff"/><rect x="10" y="30" width="4" height="4" rx="1" fill="#0b1f4d"/><rect x="26" y="30" width="4" height="4" rx="1" fill="#0b1f4d"/></svg></div><time>07:34</time><b>Servise bindi</b><small>Hat 3 · Çarşı Durağı</small></div>
+      <div class="stop done"><div class="ic"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="8" width="8" height="26" rx="2" fill="#0b1f4d"/><rect x="26" y="8" width="8" height="26" rx="2" fill="#0b1f4d"/><rect x="14" y="17" width="12" height="3" rx="1.5" fill="#2f6bff"/><circle cx="10" cy="13" r="2" fill="#19b46f"/></svg></div><time>07:51</time><b>Turnikeden giriş</b><small>Ana Giriş · Turnike 1</small></div>
+      <div class="stop done"><div class="ic"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="#dbe6ff"/><circle cx="20" cy="20" r="7" fill="#2f6bff"/><path d="M5 9v8M8 9v8M5 13h3M6.5 17v15" stroke="#0b1f4d" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M35 9c-3 2-3 8 0 9v14" stroke="#0b1f4d" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><time>12:14</time><b>Öğle yemeği</b><small>Yemekhane · Terminal 1</small></div>
+      <div class="stop next"><div class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h14v24H16"/><path d="M8 20h14M17 15l5 5-5 5"/></svg></div><time>17:06</time><b>Çıkış</b><small>Planlanan · Turnike 2</small></div>
+      <div class="stop next"><div class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="8" y="10" width="24" height="22" rx="4"/><path d="M8 17h24M14 7v6M26 7v6"/><path d="M14 24l4 3 8-7" stroke="#6fd3a8"/></svg></div><time>23:59</time><b>Puantaja işlendi</b><small>Otomatik hesaplama</small></div>
+    </div>
+    <div class="sum">
+      <div><strong>6 sa 17 dk</strong>bugün tesiste</div>
+      <div><strong>0 dk</strong>geç kalma</div>
+      <div><strong>12 gün</strong>yıllık izin bakiyesi</div>
+      <div><strong>17:15</strong>dönüş servisi</div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="moduller"><div class="in">
+  <div class="hd"><h2>Ayrı programlar yerine tek sistem</h2><p class="lead">Her modülün kendi ekranları ve özet sayfası var. Hepsi aynı sicil kartını ve aynı veritabanını kullanır, bilgiler iki kez girilmez.</p></div>
+  <div class="mods" id="mods"></div>
+  <p class="road"><b>Yol haritası:</b> Ziyaretçi takibi ve otopark modülleri aynı veritabanı üzerine eklenecek.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <div class="hd"><h2>Masaüstü PDKS ile bulut İK arasındaki boşluk</h2><p class="lead">Klasik programlar sahada güçlü ama tek bilgisayara bağlı. Bulut İK uygulamaları modern ama verinizi dışarı taşır ve turnikeyle konuşmaz. SynapHub ikisinin iyi yanını birleştirir.</p></div>
+  <div class="cmp"><table>
+    <thead><tr><th></th><th>Klasik masaüstü PDKS</th><th>Bulut İK uygulaması</th><th class="us">SynapHub</th></tr></thead>
+    <tbody id="cmp"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band arch" id="kurulum"><div class="in ar">
+  <div>
+    <h2>Bulutta değil, kendi sunucunuzda</h2>
+    <p class="lead" style="margin-top:16px">Cihazlar doğrudan şirket içindeki SynapHub sunucusuna bağlanır. İnternet kesilse bile turnikeler, yemekhane ve puantaj çalışmaya devam eder.</p>
+    <div class="pts">
+      <div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg></span><div><b>Windows Server veya Linux</b><p>IIS ve Windows hizmeti olarak kurulur; isterseniz Linux üzerinde Docker ile çalışır.</p></div></div>
+      <div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6"/></svg></span><div><b>Tek SQL Server veritabanı</b><p>Puantaj ve fazla mesai hesapları veritabanında çalışır. Kurallar değiştiğinde program güncellemesi beklemezsiniz.</p></div></div>
+      <div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Yetki ve kayıt</b><p>Kim hangi ekranı görür, kim neyi değiştirdi; hepsi rol bazlı yetki ve işlem geçmişiyle tutulur.</p></div></div>
+    </div>
+  </div>
+  <div class="flow" aria-label="Sistem yapısı">
+    <div class="col"><div class="chip"><i></i>Turnikeler</div><div class="chip"><i></i>Kapı okuyucular</div><div class="chip"><i></i>Yemekhane terminali</div><div class="chip"><i></i>Servis okuyucusu</div></div>
+    <div class="arrow"></div>
+    <div class="srv"><b>SynapHub sunucusu</b><small>Şirketinizin içinde</small>
+      <svg class="db" viewBox="0 0 74 80"><ellipse cx="37" cy="14" rx="30" ry="10" fill="#2f6bff"/><path d="M7 14v52c0 5.5 13.4 10 30 10s30-4.5 30-10V14" fill="#1b3a80"/><path d="M7 32c0 5.5 13.4 10 30 10s30-4.5 30-10M7 50c0 5.5 13.4 10 30 10s30-4.5 30-10" stroke="#3d5fae" stroke-width="2" fill="none"/><ellipse cx="37" cy="14" rx="30" ry="10" fill="none" stroke="#6f9bff" stroke-width="2"/></svg>
+      <span class="tag">SQL Server</span></div>
+    <div class="arrow"></div>
+    <div class="col"><div class="chip"><i style="background:#0b1f4d"></i>Web panel</div><div class="chip"><i style="background:#0b1f4d"></i>Mobil uygulama</div><div class="chip"><i style="background:#0b1f4d"></i>Raporlar ve Excel</div><div class="chip"><i style="background:#0b1f4d"></i>Bordro aktarımı</div></div>
+  </div>
+</div></section>
+
+<section class="band" id="sektorler"><div class="in">
+  <div class="hd"><h2>Her işletmenin günü farklı geçer</h2><p class="lead">Vardiya düzeni, yemekhane ve servis kuralları sektöre göre değişir. SynapHub kuralları kod değil ayar olarak tutar.</p></div>
+  <div class="sek" id="sek"></div>
+  <div class="hw">
+    <div class="box"><h3>Sahadaki cihazlarla</h3><p>Cihaz tarafı SynapHub ile birlikte geliştirildi; okuyucular sunucuya yerel ağdan bağlanır.</p><div class="tags"><span>Kartlı okuyucu</span><span>Parmak izi</span><span>Yüz tanıma</span><span>QR okuyucu</span><span>Turnike</span><span>Bariyer</span><span>Yemekhane terminali</span></div></div>
+    <div class="box"><h3>Kullandığınız programlarla</h3><p>Puantaj sonuçları bordro programınıza aktarılır; sicil bilgileri dışarıdan içe alınabilir.</p><div class="tags"><span>Logo</span><span>Mikro</span><span>Netsis</span><span>SAP</span><span>Excel</span><span>Active Directory</span><span>REST API</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="mobil"><div class="in mob">
+  <div class="phone" aria-label="Mobil uygulama, personel kartı ekranı"><div class="scr">
+    <div class="sb"><span>09:41</span><span>●●● 5G</span></div>
+    <div class="pc"><small>SynapHub · Personel Kartı</small><b>Murat Şen</b><small>Sicil 100245</small></div>
+    <div class="qr"><svg id="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" width="100%" height="100%"></svg></div>
+    <p>Kodu okuyucuya gösterin</p><p class="s2">Kod 30 saniyede bir yenilenir</p>
+    <div class="last">✓ Son geçiş: <b>07:51 · Giriş</b><br><span style="color:#a9b8d9">Ana Giriş Turnike 1</span></div>
+  </div></div>
+  <div>
+    <h2>Personelin cebindeki kart</h2>
+    <p class="lead" style="margin-top:16px">iOS ve Android uygulaması, personelin her gün sorduğu soruları panele uğramadan yanıtlar. Yöneticiler onayları telefondan verir.</p>
+    <div class="feat">
+      <div><b>QR ile geçiş</b><span>Kart unutulduğunda telefon yeter; ekran görüntüsü işe yaramaz.</span></div>
+      <div><b>İzin talebi</b><span>Gün sayısı ve kalan bakiye talep anında hesaplanır.</span></div>
+      <div><b>Puantajım</b><span>Ay takviminde giriş, çıkış ve fazla mesai.</span></div>
+      <div><b>Onaylar</b><span>Yönetici izinleri tek dokunuşla onaylar veya gerekçeyle reddeder.</span></div>
+      <div><b>Servisim</b><span>Hat, durak ve kalkış saatleri.</span></div>
+      <div><b>Yemek menüsü</b><span>Haftalık menü ve yemek hakkı.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="sss"><div class="in faq">
+  <div><h2>Sık sorulan sorular</h2><p class="lead" style="margin-top:16px">Cevabını bulamadığınız bir soru varsa demo görüşmesinde konuşalım.</p></div>
+  <div id="faq"></div>
+</div></section>
+
+<section class="band cta2" id="demo"><div class="in cg">
+  <div>
+    <h2>Kendi verinizle görün</h2>
+    <p class="lead">Ekibimiz sizi arayıp tesisinize uygun bir tanıtım planlar.</p>
+    <ul class="steps">
+      <li><i>1</i><div><b>Tanışma görüşmesi</b>Personel sayısı, cihazlar ve kullandığınız programlar.</div></li>
+      <li><i>2</i><div><b>Canlı tanıtım</b>Panel ve mobil uygulama, sizin senaryolarınızla.</div></li>
+      <li><i>3</i><div><b>Kurulum planı</b>Sunucu, cihaz bağlantıları ve eski verilerin aktarımı.</div></li>
+    </ul>
+  </div>
+  <form id="f">
+    <h3>Demo talebi</h3>
+    <label>Ad soyad<input id="ad" required autocomplete="name"></label>
+    <label>Firma<input id="firma" required autocomplete="organization"></label>
+    <label>Telefon<input id="tel" type="tel" required autocomplete="tel"></label>
+    <label>Personel sayısı<select id="kisi"><option>1–100</option><option selected>100–500</option><option>500–2.000</option><option>2.000+</option></select></label>
+    <label class="w">İlgilendiğiniz modüller<input id="mod" placeholder="Örn. PDKS, yemekhane"></label>
+    <button class="btn p" type="submit">Talep gönder</button>
+    <div class="ok" id="ok" hidden></div>
+    <p class="note">Bu bir taslak sitedir; form şimdilik hiçbir yere gönderilmez.</p>
+  </form>
+</div></section>
+
+<footer class="band" id="iletisim"><div class="in">
+  <div class="fg">
+    <div><a class="logo" href="#" style="color:#fff"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg></i>SynapHub</a><p style="margin-top:14px;max-width:34ch">Geçiş kontrol, PDKS, yemekhane ve servis için kendi sunucunuzda çalışan personel sistemi.</p></div>
+    <div><h4>Modüller</h4><ul><li><a href="#moduller">Geçiş Kontrol</a></li><li><a href="#moduller">PDKS ve Puantaj</a></li><li><a href="#moduller">Yemekhane</a></li><li><a href="#moduller">Servis</a></li></ul></div>
+    <div><h4>Ürün</h4><ul><li><a href="#kurulum">Kurulum</a></li><li><a href="#sektorler">Sektörler</a></li><li><a href="#mobil">Mobil uygulama</a></li><li><a href="#sss">SSS</a></li><li><a href="#demo">Demo talebi</a></li></ul></div>
+    <div><h4>İletişim</h4><ul><li>0 (212) 555 01 23</li><li>bilgi@synaphub.com.tr</li><li>Maslak, İstanbul</li></ul></div>
+  </div>
+  <div class="fb"><span>© 2026 SynapHub</span><span>Telefon, e-posta ve adres örnektir.</span></div>
+</div></footer>
+
+<script>{
+const ic={
+ kapi:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15" cy="12" r="1"/>',
+ saat:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+ yemek:'<path d="M7 3v8M10 3v8M7 7h3M8.5 11v10M17 3c-2.5 2-2.5 7 0 9v9"/>',
+ servis:'<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 20v-3M16 20v-3"/>',
+ org:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+ rapor:'<path d="M5 20V10M12 20V4M19 20v-7"/>'};
+const mods=[
+ ['kapi','Geçiş Kontrol','Turnike, kapı ve bariyerleri tek ekrandan yönetin.',['Canlı giriş-çıkış izleme','Kart ve QR tanımlama','Bölge ve saat bazlı yetki','Yasaklı personel engeli']],
+ ['saat','PDKS','Vardiya, puantaj, fazla mesai ve izin tek modülde.',['Otomatik günlük puantaj','Vardiya planı ve rotasyon','İzin talebi, onay ve takvim','Bordroya aktarım']],
+ ['yemek','Yemekhane','Kim, hangi öğünde, kaç kez yedi; anında görün.',['Öğün bazlı yemek hakkı','Terminal ile kart veya QR okutma','Haftalık menü','Firma ve departman maliyet raporu']],
+ ['servis','Servis','Servis hatlarını ve binişleri takip edin.',['Hat, durak ve saat tanımları','Araçta kart okutma','Doluluk ve kullanım raporu','Personele servis ataması']],
+ ['org','Organizasyon','Şirket yapınız tüm modüllere aynı şekilde yansır.',['Firma, şube, departman ağacı','Sicil kartı ve özel alanlar','Yönetici ve onay zinciri','İşten çıkan ve pasif takibi']],
+ ['rapor','Sistem ve Raporlar','Yetkiler, ayarlar ve raporlar tek yerde.',['Rol bazlı program kullanıcıları','Hazır ve özelleştirilebilir raporlar','Excel ve PDF çıktısı','İşlem geçmişi']]];
+document.getElementById('mods').innerHTML=mods.map(([i,t,p,l])=>`<article class="mod"><div class="mi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg></div><h3>${t}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const cmp=[['Kurulum yeri','Tek bilgisayar','Sağlayıcının bulutu','Kendi sunucunuz'],['Erişim','Sadece o bilgisayardan','Web ve mobil','Web ve mobil'],['Turnike ve yemekhane cihazları','Var','Çoğunlukla yok','Var'],['Servis takibi','Nadiren','Yok','Var'],['İnternet kesilince','Çalışır','Durur','Çalışır'],['Verinin yeri','Şirket içi','Şirket dışı','Şirket içi'],['Hesap kuralı değişikliği','Yeni sürüm beklenir','Sağlayıcıya bağlı','Veritabanında ayarlanır']];
+const cls=v=>/^(Var|Çalışır|Şirket içi|Kendi sunucunuz|Web ve mobil|Veritabanında ayarlanır)$/.test(v)?'y':/^(Yok|Durur|Şirket dışı)$/.test(v)?'n':'m';
+document.getElementById('cmp').innerHTML=cmp.map(([k,a,b,c])=>`<tr><th>${k}</th><td data-l="Masaüstü PDKS" class="${cls(a)}">${a}</td><td data-l="Bulut İK" class="${cls(b)}">${b}</td><td data-l="SynapHub" class="us ${cls(c)}">${c}</td></tr>`).join('');
+const sek=[['Fabrika ve OSB','Üç vardiya, yüzlerce servis binişi ve öğün başına yemek hakkı aynı sicilden yönetilir.','Vardiya · Servis · Yemekhane'],['Hastane','7/24 nöbet düzeni, bölüm bazlı kapı yetkileri ve gece fazla mesaisi.','Nöbet · Geçiş yetkisi · Fazla mesai'],['Lojistik ve depo','Değişken mesai, taşeron personel ve yükleme alanı girişleri.','Esnek vardiya · Taşeron · Bölge'],['Plaza ve ofis','Turnike, asansör katı yetkisi ve esnek çalışma saatleri.','Turnike · Esnek mesai · Mobil'],['Otel ve AVM','Departmanlara göre farklı vardiyalar ve personel yemekhanesi.','Vardiya · Yemekhane · İzin'],['Okul ve üniversite','İdari personel puantajı, kampüs kapıları ve kafeterya.','Puantaj · Kampüs · Kafeterya']];
+document.getElementById('sek').innerHTML=sek.map(([t,p,k])=>`<div class="sk"><h3>${t}</h3><p>${p}</p><small>${k}</small></div>`).join('');
+const faq=[['Mevcut turnike ve okuyucularımızla çalışır mı?','Cihaz modeline bağlıdır. Tanışma görüşmesinde cihaz listenizi alıp uyumluluğu kurulumdan önce netleştiriyoruz.'],['İnternet kesilirse ne olur?','Cihazlar ve sunucu aynı yerel ağda olduğu için geçişler, yemekhane ve puantaj çalışmaya devam eder. İnternet yalnızca dışarıdan mobil erişim için gerekir.'],['Hangi sunucu gerekiyor?','Windows Server üzerinde IIS ve SQL Server ile çalışır; Linux tercih ederseniz Docker ile kurulur. Personel sayınıza göre önerilen donanımı kurulum planında paylaşıyoruz.'],['Puantaj bordroya nasıl aktarılır?','Ay sonunda onaylanan puantaj, bordro programınızın beklediği formatta dışa aktarılır.'],['Fazla mesai ve vardiya kuralları değişirse?','Hesaplamalar veritabanındaki prosedürlerde çalışır. Kural değiştiğinde program güncellemesi beklemeden ayarlanır.'],['Verilerimiz nerede tutulur?','Tüm veriler kendi sunucunuzda kalır. Kimin hangi ekranı görebileceği rol bazlı yetkilerle belirlenir, yapılan değişiklikler kayıt altına alınır.'],['Mobil uygulama zorunlu mu?','Hayır. Panel tek başına yeterlidir; mobil uygulama personelin izin, puantaj ve QR kart işlemleri için isteğe bağlıdır.']];
+document.getElementById('faq').innerHTML=faq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+/* süs amaçlı QR deseni: köşe işaretleri + tohumlu rastgele hücreler */
+let s=100245,cells='';const r=()=>(s=s*16807%2147483647)/2147483647;
+const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#0b1f4d"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0b1f4d"/>`;
+for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!f&&r()>.52)cells+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+document.getElementById('qr').innerHTML=`<g fill="#0b1f4d">${cells}</g>`+finder(0,0)+finder(14,0)+finder(0,14);
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const ad=document.getElementById('ad').value.trim();ok.textContent=`Teşekkürler ${ad}. Taslak sitede form gönderilmez; canlı sitede ekibimiz sizi bu numaradan arayacak.`;ok.hidden=false;});
+}</script>
+
+</body>
+</html>
